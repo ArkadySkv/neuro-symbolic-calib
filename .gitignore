@@ -1,0 +1,32 @@
+# Dataset & heavy caches
+dataset/
+checkpoints/*.pt
+checkpoints/**/*.pt
+*.bin
+*.png
+!paper/figures/*.png
+
+# C++ / CUDA build artifacts
+build/
+*.so
+*.o
+*.egg-info/
+
+# Python & LaTeX temporary files
+__pycache__/
+*.py[cod]
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+tree.txt
+content.txt
+
+DECISIONS.md
+docs/
+paper/main.tex

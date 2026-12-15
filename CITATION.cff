@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software or paper in your research, please cite it as below."
+title: "Neuro-Symbolic and Manifold-Stochastic Online LiDAR-Camera Extrinsic Calibration on Degenerate Highways"
+authors:
+  - family-names: "Skvortsov"
+    given-names: "Arkadii O."
+date-released: 2026-12-15
+version: "1.0.0"
+license: "MIT"
+repository-code: "https://github.com"

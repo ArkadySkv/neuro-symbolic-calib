@@ -1,0 +1,23 @@
+{
+  "title": "Neuro-Symbolic and Manifold-Stochastic Online LiDAR-Camera Extrinsic Calibration on Degenerate Highways",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Targetless online LiDAR-camera extrinsic calibration framework on SE(3) combining Logic Tensor Networks (Cauchy axioms), Bayesian Laplace-Gauss-Newton refinement, Potential Nash subspace allocation, velocity-adaptive G-VPIN flow-toxicity gating, and Canonical Split-Bundle Manifold SDE smoothing (McKean-Gangolli parallel transport + ZigZag-trimmed Frechet barycenter).",
+  "creators": [
+    {
+      "name": "Skvortsov, Arkadii O.",
+      "affiliation": "Independent Robotics & Systems Researcher, Samara, Russia"
+    }
+  ],
+  "keywords": [
+    "LiDAR-Camera Calibration",
+    "Lie Groups",
+    "SE(3)",
+    "Logic Tensor Networks",
+    "Fisher Information",
+    "Stochastic Analysis on Manifolds",
+    "Order Flow Toxicity",
+    "ZigZag Persistence"
+  ],
+  "license": "cc-by-4.0"
+}

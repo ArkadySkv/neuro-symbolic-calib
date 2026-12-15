@@ -1,0 +1,33 @@
+experiment_name: "neuro_symbolic_ltn_highway"
+seed: 42
+
+data:
+  root_dir: "."
+  train_sequences: ["00"]
+  val_urban_sequences: ["05"]
+  val_highway_sequences: ["01"]
+  img_size: [384, 1280]
+  max_rot_deg: 5.0
+  max_trans_m: 0.5
+  num_workers: 4
+
+model:
+  feat_dim: 128
+  max_disp: 4
+  pretrained_rgb: true
+
+loss:
+  rot_weight: 10.0
+  trans_weight: 1.0
+  symbolic_weight: 0.5 
+  p_norm: 2
+
+train:
+  epochs: 40
+  batch_size: 8
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  grad_clip_norm: 2.0
+  use_amp: true
+  save_dir: "checkpoints/ltn_highway"
+
