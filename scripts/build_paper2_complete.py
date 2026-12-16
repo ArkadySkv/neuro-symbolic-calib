@@ -303,7 +303,7 @@ def main():
     with open("paper2/hysteresis_metrics.txt", "w") as f:
         f.write(f"{m_v1:.3f},{m_q4:.3f},{hyst_v1:.2f},{hyst_q4:.2f},{red_pct:.1f}")
     
-    print("✅ All 5 figures and hysteresis metrics generated successfully.")
+    print("All 5 figures and hysteresis metrics generated successfully.")
 
 if __name__ == "__main__":
     main()
