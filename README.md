@@ -25,6 +25,23 @@ Targetless online extrinsic calibration ($\mathbf{T}_{CL} \in \mathrm{SE}(3)$) e
 | Nash Game, Velocity G-VPIN & CATE | Monderer & Shapley (1996); Easley et al. (2012); Skvortsov (SSRN 7704859) | `scripts/generate_paper_artifacts.py` |
 | Split-Bundle $\mathrm{SE}(3)$ SDE & ZigZag Fréchet | Hsu (2002); Pennec (2006); Skvortsov (Zenodo 25184426) | `scripts/generate_paper_artifacts.py` |
 
+
+## Dataset Setup (KITTI Odometry)
+
+Download the **KITTI Odometry** benchmark (color images `data_odometry_color.zip`, Velodyne laser scans `data_odometry_velodyne.zip`, and calibration files `data_odometry_calib.zip`) and extract them into `dataset/sequences/`:
+
+```text
+dataset/sequences/
+├── 00/  # Training split (4,541 urban frames)
+│   ├── calib.txt
+│   ├── image_2/
+│   └── velodyne/
+├── 01/  # Degenerate highway stress-test (1,101 frames)
+└── 05/  # Structured urban test split (2,761 frames)
+```
+
+*(Note: For production L4/autonomous-truck stacks operating on open highways without target boards or IMU pre-integration, only raw RGB frames, point clouds, and camera intrinsics `P2` from `calib.txt` are required.)*
+
 ## Quickstart
 
 ```bash
