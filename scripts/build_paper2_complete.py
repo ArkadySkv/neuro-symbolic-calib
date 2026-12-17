@@ -167,8 +167,8 @@ def compute_hysteresis(r01, r05):
     err_q4 = compute_geodesic_errors(T_q4, T_gt)["rot_geodesic_deg"].numpy()
 
     rec_v1, rec_q4 = err_v1[400:550], err_q4[400:550]
-    hyst_v1 = float(np.trapezoid(np.maximum(0.0, rec_v1 - 0.20), dx=0.1))
-    hyst_q4 = float(np.trapezoid(np.maximum(0.0, rec_q4 - 0.20), dx=0.1))
+    hyst_v1 = float((getattr(np, 'trapezoid', getattr(np, 'trapz', None)))(np.maximum(0.0, rec_v1 - 0.20), dx=0.1))
+    hyst_q4 = float((getattr(np, 'trapezoid', getattr(np, 'trapz', None)))(np.maximum(0.0, rec_q4 - 0.20), dx=0.1))
     red_pct = (1.0 - hyst_q4 / hyst_v1) * 100.0
     
     print(f"=== HIGHWAY -> URBAN RECOVERY HYSTERESIS (15s Post-Exit Window) ===")
@@ -303,7 +303,7 @@ def main():
     with open("paper2/hysteresis_metrics.txt", "w") as f:
         f.write(f"{m_v1:.3f},{m_q4:.3f},{hyst_v1:.2f},{hyst_q4:.2f},{red_pct:.1f}")
     
-    print("✅ All 5 figures and hysteresis metrics generated successfully.")
+    print("All 5 figures and hysteresis metrics generated successfully.")
 
 if __name__ == "__main__":
     main()

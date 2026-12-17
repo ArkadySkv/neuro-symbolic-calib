@@ -1,10 +1,15 @@
 # Dataset & heavy caches
 dataset/
+pyboreas/
+*.tgz
+*.zip
 checkpoints/*.pt
 checkpoints/**/*.pt
 *.bin
 *.png
 !paper/figures/*.png
+!paper2/figures/*.png
+!paper3/figures/*.png
 
 # C++ / CUDA build artifacts
 build/
@@ -27,7 +32,15 @@ __pycache__/
 tree.txt
 content.txt
 
+# Local notes & excluded drafts
 DECISIONS.md
 docs/
 paper/main.tex
+paper2/main.tex
+paper2/hysteresis_metrics.txt
+paper2/references.bib
+paper3/main.tex
+paper3/main.pdf
+paper3/references.bib
 LESSONS.md
+SCIENTIFIC_PAPERS.md
