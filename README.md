@@ -5,7 +5,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25335688.svg)](https://zenodo.org/records/25335688)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Targetless online 6-DoF extrinsic calibration ($\mathbf{T}_{CL} \in \mathrm{SE}(3)$) between 3D LiDAR and RGB cameras engineered for **degenerate multi-lane highways** (`KITTI Seq 01`), **structured urban environments** (`KITTI Seq 05`), and **highway-to-urban recovery transitions** (`Seq 01 -> Seq 05`) under large initial miscalibrations ($\pm 5^\circ$, $\pm 50\,\text{cm}$)—without external calibration targets, IMU pre-integration, or HD maps.
+Targetless online 6-DoF extrinsic calibration ( $\mathbf{T}_{CL} \in \mathrm{SE}(3)$ ) between 3D LiDAR and RGB cameras engineered for **degenerate multi-lane highways** (`KITTI Seq 01`), **structured urban environments** (`KITTI Seq 05`), and **highway-to-urban recovery transitions** (`Seq 01 -> Seq 05`) under large initial miscalibrations ($\pm 5^\circ$, $\pm 50\text{ cm}$)—without external calibration targets, IMU pre-integration, or HD maps.
 
 ---
 
@@ -14,19 +14,19 @@ Targetless online 6-DoF extrinsic calibration ($\mathbf{T}_{CL} \in \mathrm{SE}(
 1. **Paper 1 (`v1.0.0`) — [DOI: 10.5281/zenodo.25236786](https://zenodo.org/records/25236786)**
    *Neuro-Symbolic and Manifold-Stochastic Online LiDAR–Camera Extrinsic Calibration on Degenerate Highways*
    - Quantifies the **$7.47\times$** surge in the Fisher Information condition number $\kappa(\mathcal{I})$ ($1.40 \times 10^5 \to 1.04 \times 10^6$) when transitioning from structured urban canyons to open multi-lane highways.
-   - Combines algebraic Cauchy Logic Tensor Networks (`LTNtorch`), analytical Laplace–Gauss–Newton MAP on $\mathrm{SE}(3)$, potential Nash subspace allocation, velocity-adaptive Geometric VPIN (`G-VPIN`) with out-of-fold CATE gating, and canonical split-bundle stochastic parallel transport on $\mathrm{SE}(3) = \mathbb{R}^3 \rtimes \mathrm{SO}(3)$ with a Top-$40\%$ ZigZag-persistent Riemannian Fréchet barycenter.
+   - Combines algebraic Cauchy Logic Tensor Networks (`LTNtorch`), analytical Laplace–Gauss–Newton MAP on $\mathrm{SE}(3)$, potential Nash subspace allocation, velocity-adaptive Geometric VPIN (`G-VPIN`) with out-of-fold CATE gating, and canonical split-bundle stochastic parallel transport on $\mathrm{SE}(3) = \mathbb{R}^3 \rtimes \mathrm{SO}(3)$ with a Top-40% ZigZag-persistent Riemannian Fréchet barycenter.
    - Includes a native C++/ATen damped Cholesky solver (`csrc/se3_optimizer.cpp`) running at **$2.323\,\text{ms/frame}$ ($430.5\,\text{Hz}$)**.
 
 2. **Paper 2 (`v2.0.0`) — [DOI: 10.5281/zenodo.25270143](https://zenodo.org/records/25270143)**
-   *Quantum Spinor Filtering, Entangled Potential Games, and Observability Recovery Hysteresis on $\mathrm{SU}(2) \ltimes \mathbb{R}^3$ for LiDAR–Camera Calibration*
-   - Lifts rotational trajectories to the four-dimensional unit spinor sphere $\mathbb{S}^3 \cong \mathrm{SU}(2)$ restricted to the canonical upper hemisphere $\mathbb{S}^3_+ = \{q_0 \ge 0\}$, eliminating $\mathrm{U}(1)$ gauge phase loss and $\pm\mathbf{U}$ sign jumps.
+   <em>Quantum Spinor Filtering, Entangled Potential Games, and Observability Recovery Hysteresis on $\mathrm{SU}(2) \ltimes \mathbb{R}^3$ for LiDAR–Camera Calibration</em>
+   - Lifts rotational trajectories to the four-dimensional unit spinor sphere $\mathbb{S}^3 \cong \mathrm{SU}(2)$ restricted to the canonical upper hemisphere $\mathbb{S}^3_+ = \lbrace q_0 \ge 0 \rbrace$, eliminating $\mathrm{U}(1)$ gauge phase loss and $\pm\mathbf{U}$ sign jumps.
    - Unifies a two-qubit **Eisert–Wilkens–Lewenstein (EWL)** entangled potential game in $\mathbb{C}^2 \otimes \mathbb{C}^2$, a **Petz–von Neumann entropy depolarizing channel** on skewed observation covariances, an anisotropic $3\times 3$ Kraus tensor channel on $\mathbb{S}^3$, and a regime-adaptive **Schrödinger–Bures–Wasserstein** optimal transport curve.
-   - Halves urban rotation MAE ($0.211^\circ \to \mathbf{0.108^\circ}$, $0.404^\circ \to \mathbf{0.200^\circ}$ geodesic; $2.0\,\text{s}$ block Wilcoxon $p = 4.28 \times 10^{-14}$), reaches the physical $0.08^\circ\text{--}0.15^\circ$ angular beam spacing of the Velodyne HDL-64E, advances highway accuracy to **$2.60\,\text{cm} / 1.471^\circ$** geodesic ($p = 1.64 \times 10^{-4}$), and cuts **highway-to-urban recovery hysteresis loop area by $41.8\%$** ($3.83 \to \mathbf{2.23\,\text{deg}\cdot\text{s}}$).
+   - Halves urban rotation MAE ($0.211^\circ \to \mathbf{0.108^\circ}$, $0.404^\circ \to \mathbf{0.200^\circ}$ geodesic; $2.0\,\text{s}$ block Wilcoxon $p = 4.28 \times 10^{-14}$), reaches the physical $0.08^\circ\text{--}0.15^\circ$ angular beam spacing of the Velodyne HDL-64E, advances highway accuracy to **$2.60\,\text{cm} / 1.471^\circ$** geodesic ($p = 1.64 \times 10^{-4}$), and cuts **highway-to-urban recovery hysteresis loop area by **41.8%**** ($3.83 \to \mathbf{2.23\,\text{deg}\cdot\text{s}}$).
 
 3. **Paper 3 (`v3.0.0`) — [DOI: 10.5281/zenodo.25335688](https://zenodo.org/records/25335688)**
-   *360° Simplicial Sheaf Calibration, Zhegalkin Quantum Triad Puzzles, and Topological-Quantum Fiber Certificates on $\mathrm{SU}(2) \ltimes \mathbb{R}^3$ for Adverse-Weather Autonomous Driving*
-   - Suppresses near-field precipitation clutter ($13.3\%\text{--}17.8\%$) via a spatio-temporal **Hawkes intensity filter** and **Beer--Lambert attenuation**, paired with **Unbalanced Sinkhorn Optimal Transport**.
-   - Integrates decoupled 6-DoF **Stochastic RKMK4 (`SRKMK4`)** on $\mathrm{SU}(2) \ltimes \mathbb{R}^3$ with Skorokhod--Fréchet projection, simplicial $H_1$ **ZigZag cycle persistence** ($\beta_1 \in \{0, 1\}$), and quadratic quantum projectors $w_j^2$ ($158\times$ occlusion suppression).
+   <em>360° Simplicial Sheaf Calibration, Zhegalkin Quantum Triad Puzzles, and Topological-Quantum Fiber Certificates on $\mathrm{SU}(2) \ltimes \mathbb{R}^3$ for Adverse-Weather Autonomous Driving</em>
+   - Suppresses near-field precipitation clutter (13.3%–17.8%) via a spatio-temporal **Hawkes intensity filter** and **Beer--Lambert attenuation**, paired with **Unbalanced Sinkhorn Optimal Transport**.
+   - Integrates decoupled 6-DoF **Stochastic RKMK4 (`SRKMK4`)** on $\mathrm{SU}(2) \ltimes \mathbb{R}^3$ with Skorokhod--Fréchet projection, simplicial $H_1$ **ZigZag cycle persistence** ($\beta_1 \in \lbrace 0, 1 \rbrace$), and quadratic quantum projectors $w_j^2$ ($158\times$ occlusion suppression).
    - Evaluates **Zhegalkin ANF cubic triads** over $\mathbb{F}_2$ with Master-Anchor election and outputs an anisotropic **6D Topological-Quantum Certificate** ($\mathcal{S}_t$), cutting **Canadian snowstorm (`Boreas`)** error by **$9.45\times$** ($16.53\,\text{cm} / 1.916^\circ \to \mathbf{1.75\,\text{cm} / 0.193^\circ}$) and reaching **$0.59\,\text{cm} / 0.105^\circ$** across **$360^\circ$ 6-camera rain & night rings (`nuScenes`)**.
 
 ---
