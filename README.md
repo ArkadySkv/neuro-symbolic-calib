@@ -46,14 +46,34 @@ Evaluated across **3,862 unseen frames** under uniform per-frame perturbations $
 
 ### Adverse-Weather Surround-View Benchmarks (`Boreas` & `nuScenes`)
 
-| Benchmark Dataset | Method | Trans MAE (cm) | Geodesic Rot (°) | Gain vs. Baseline |
-| :--- | :--- | :---: | :---: | :---: |
-| **Boreas Snowstorm** (150 scans) | Raw Geometric MAP | 16.53 | 1.916 | — |
-| **Boreas Snowstorm** (150 scans) | **Paper 3 Full (`+ TQ Cert.`)** | **1.75** | **0.193** | **$9.45\times$ / $9.93\times$** |
-| **nuScenes $360^\circ$ Ring** (121 frames) | Independent Paper 2 SOTA | 6.16 | 0.501 | — |
-| **nuScenes $360^\circ$ Ring** (121 frames) | Arrigoni / SE-Sync | 4.22 | 0.332 | $1.46\times$ / $1.51\times$ |
-| **nuScenes $360^\circ$ Ring** (121 frames) | Bijelic et al. (2D Entropy) | 3.87 | 0.311 | $1.59\times$ / $1.61\times$ |
-| **nuScenes $360^\circ$ Ring** (121 frames) | **Paper 3 Full (`Approach 10 + TQ Cert.`)** | **0.59** | **0.105** | **$10.44\times$ / $4.77\times$** |
+#### 1. Real Canadian Snowstorm (`Boreas boreas-2021-01-26-11-22`, 150 Scans)
+
+| Ablation Stage | Trans MAE (cm) | Geodesic Rot (°) | Gain vs. Raw MAP |
+| :--- | :---: | :---: | :---: |
+| Raw Geometric MAP (No Filter) | 16.53 | 1.916 | — |
+| Paper 2 SOTA (No Hawkes) | 15.72 | 0.730 | $1.05\times$ / $2.62\times$ |
+| Hawkes Spatio-Temporal Clutter Filtered | 3.69 | 0.599 | $4.48\times$ / $3.20\times$ |
+| Hawkes + 6-DoF SRKMK4 | 1.95 | 0.237 | $8.48\times$ / $8.08\times$ |
+| Paper 3 (+ Unbalanced Sinkhorn OT) | 1.89 | 0.223 | $8.75\times$ / $8.59\times$ |
+| Paper 3 (+ Temporal Zhegalkin Triad) | 1.84 | 0.211 | $8.98\times$ / $9.08\times$ |
+| Paper 3 (+ Sub-Camera Fiber Greedy) | 1.81 | 0.206 | $9.13\times$ / $9.30\times$ |
+| **Paper 3 Full (+ Anisotropic TQ Cert.)** | **1.75** | **0.193** | **$9.45\times$ / $9.93\times$** |
+
+#### 2. $360^\circ$ 6-Camera Ring in Rain & Night (`nuScenes v1.0-mini`, 121 Keyframes)
+
+| Method | Trans MAE (cm) | Geodesic Rot (°) | Gain vs. Paper 2 |
+| :--- | :---: | :---: | :---: |
+| 1. Independent Paper 2 SOTA (No $360^\circ$ Ring) | 6.16 | 0.501 | — |
+| 2. Arrigoni / SE-Sync (Isotropic Graph Sync) | 4.22 | 0.332 | $1.46\times$ / $1.51\times$ |
+| 3. Bijelic et al. (2D Image Shannon Entropy) | 3.87 | 0.311 | $1.59\times$ / $1.61\times$ |
+| 4. Approach 3: 3-DoF SRKMK4 + 2-Phase EWL + RSGD | 2.58 | 0.239 | $2.39\times$ / $2.10\times$ |
+| 5. Approach 4: 6-DoF SRKMK4 + Cycle RSGD | 0.98 | 0.218 | $6.29\times$ / $2.30\times$ |
+| 6. Approach 5: All-Pairs Homotopy + IRLS | 0.84 | 0.153 | $7.33\times$ / $3.27\times$ |
+| 7. Approach 6: Quadratic Q-CNOT + Quorum Cone | 0.76 | 0.139 | $8.11\times$ / $3.60\times$ |
+| 8. Approach 7: Zhegalkin Triad Puzzle + Memory | 0.73 | 0.134 | $8.44\times$ / $3.74\times$ |
+| 9. Approach 8: Master-Anchor Leader + ANF | 0.73 | 0.134 | $8.44\times$ / $3.74\times$ |
+| 10. Approach 9: Sub-Cam Fiber Greedy Pruning | 0.74 | 0.135 | $8.32\times$ / $3.71\times$ |
+| **11. Approach 10: Full Paper 3 (+ TQ Certificate)** | **0.59** | **0.105** | **$10.44\times$ / $4.77\times$** |
 
 ---
 
